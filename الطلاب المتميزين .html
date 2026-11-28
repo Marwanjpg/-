@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الطلاب المتميزين</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0620;--p:#9d4dff;--b:#38bdf8;--k:#ff3dbd;--g:#ffd34d;--t:#2de2c8;--o:#ff8a3d;--ok:#2ee59d;--bad:#ff4d6d;--tx:#f4f0ff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font:500 1.05rem/1.7 Cairo,Tajawal,sans-serif;background:linear-gradient(120deg,#0b0620,#1a0b4d,#2a0a4f,#07203f);background-size:300% 300%;animation:bgm 20s ease infinite;overflow-x:hidden}
+body.boss{background:linear-gradient(120deg,#2a0010,#5a0a4f,#1a0b4d);box-shadow:inset 0 0 160px rgba(255,61,189,.55)}
+@keyframes bgm{50%{background-position:100% 50%}}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;width:46vmax;height:46vmax;border-radius:50%;background:var(--c);filter:blur(90px);opacity:.28;animation:drift 24s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(8vw,6vh) scale(1.15)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(1.8)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+main{position:relative;max-width:720px;margin:auto;padding:16px 14px 40px}
+.s{display:none;text-align:center}.s.on{display:block}
+.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(157,77,255,.6);border-radius:28px;box-shadow:0 0 30px rgba(157,77,255,.3),inset 0 0 22px rgba(255,255,255,.04);padding:18px;margin:12px 0}
+h1,h2{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:.2em 0}
+.title{font-size:clamp(2.6rem,10vw,4.6rem);background:linear-gradient(90deg,var(--g),var(--k),var(--b),var(--t),var(--g));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite,flt 4s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,61,189,.6))}
+@keyframes flow{to{background-position:300%}}@keyframes flt{50%{transform:translateY(-8px)}}
+.owl{font-size:4rem;line-height:1;animation:flt 3s ease-in-out infinite}
+.bub{display:inline-block;background:#fff;color:#2a0a4f;font-weight:800;border-radius:18px;padding:6px 16px;margin-top:6px;max-width:92%}
+input{width:100%;min-height:56px;border-radius:16px;border:2px solid var(--p);background:rgba(0,0,0,.35);color:#fff;font:800 1.3rem Cairo,sans-serif;text-align:center;padding:0 14px;margin:8px 0}
+input.err{border-color:var(--bad);animation:shk .4s}
+.btn{min-height:52px;border:0;border-radius:18px;padding:0 24px;margin:6px;font:800 1.1rem Cairo,Tajawal,sans-serif;color:#fff;background:linear-gradient(135deg,var(--p),var(--k));cursor:pointer;box-shadow:0 0 22px rgba(255,61,189,.5);transition:transform .15s}
+.btn:active{transform:scale(.93,.88)}.btn.alt{background:linear-gradient(135deg,var(--b),var(--t));color:#06222a;box-shadow:0 0 20px rgba(45,226,200,.45)}
+.btn:disabled{opacity:.45;cursor:default}.big{font-size:1.4rem;min-height:60px;animation:pls 1.6s infinite}
+@keyframes pls{50%{transform:scale(1.06)}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;z-index:60;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--p);background:rgba(0,0,0,.45);font-size:1.4rem;cursor:pointer}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-weight:800}
+.chip{border-radius:14px;padding:2px 14px;color:#0b0620;font-weight:800;background:var(--t)}
+.pr{height:14px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}
+#pb{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--p),var(--k),var(--g));box-shadow:0 0 14px var(--k);transition:width .5s}
+#card{position:relative;transition:transform .15s}#card.in{animation:inn .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes inn{from{opacity:0;transform:translateY(30px) scale(.92)}}
+#card.shake{animation:shk .5s}@keyframes shk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#card.flashok{box-shadow:0 0 50px var(--ok),0 0 90px rgba(255,211,77,.5)}#card.flashbad{box-shadow:0 0 40px rgba(255,77,109,.6)}
+#ring{width:78px;height:78px;margin:0 auto;position:relative}#ring.lo{animation:pls .5s infinite}
+#ring svg{transform:rotate(-90deg)}#ring circle{fill:none;stroke-width:7}
+#rg{stroke-dasharray:214;stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+#tt{position:absolute;inset:0;display:grid;place-items:center;font:1.5rem Lalezar,sans-serif}
+#qt{font-size:1.3rem;font-weight:800;margin:10px 0 14px}
+.a{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:8px 0;padding:6px 14px;border:0;border-radius:18px;color:#fff;font:800 1.1rem Cairo,sans-serif;text-align:right;cursor:pointer;transition:transform .12s,box-shadow .2s}
+.a b{display:grid;place-items:center;min-width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.28)}
+.a:nth-child(1){background:linear-gradient(135deg,#7b2ff7,#9d4dff)}.a:nth-child(2){background:linear-gradient(135deg,#0ea5e9,#38bdf8)}.a:nth-child(3){background:linear-gradient(135deg,#d6249f,#ff3dbd)}.a:nth-child(4){background:linear-gradient(135deg,#f59e0b,#ff8a3d)}
+.a:hover:not(:disabled){box-shadow:0 0 24px #fff6;transform:translateY(-2px)}.a:active:not(:disabled){transform:scale(.96,.9)}
+.a:disabled{cursor:default;opacity:.8}.a.gone{opacity:.2}.a.right{outline:4px solid var(--ok);opacity:1;box-shadow:0 0 28px var(--ok)}.a.wrong{outline:4px solid var(--bad);opacity:1}
+#fb{margin-top:12px;border-radius:20px;padding:12px 14px;text-align:right}#fb.ok{background:rgba(46,229,157,.16);border:2px solid var(--ok)}#fb.bad{background:rgba(255,77,109,.14);border:2px solid var(--bad)}
+.rv{text-align:right;border-bottom:1px solid #fff3;padding:8px 0}.rv p{margin:2px 0}
+#stars{font-size:2.6rem;letter-spacing:6px;filter:grayscale(1) opacity(.3)}.lit{filter:none;display:inline-block;animation:pop .5s}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+#cert{max-width:100%;border-radius:14px;border:2px solid var(--g)}
+.hid{display:none!important}
+#md{position:fixed;inset:0;z-index:70;background:rgba(5,2,20,.8);display:none;place-items:center;padding:14px}#md.on{display:grid}
+#md .glass{background:#1a0b4d;max-width:520px;text-align:right;max-height:90vh;overflow:auto}
+body.pause *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="bg"><i class="orb" style="--c:#9d4dff;top:-10%;right:-10%"></i><i class="orb" style="--c:#ff3dbd;bottom:-12%;left:-10%;animation-delay:-8s"></i><i class="orb" style="--c:#2de2c8;top:45%;left:25%;animation-delay:-15s"></i></div>
+<canvas id="fx"></canvas><button id="mute" aria-label="كتم أو تشغيل الصوت">🔊</button>
+<main>
+<section id="s0" class="s on"><h1 class="title">👑 الطلاب المتميزين ✨</h1>
+<div class="glass"><div class="owl">🦉</div><div class="bub">أنا بومة التميّز! جاهز لتحدّي الأسماء الخمسة؟</div>
+<p>١٥ سؤالًا في ٤ مستويات، ولا أحد يخرج من اللعبة. أجب وتعلّم!</p>
+<input id="nm" maxlength="24" placeholder="اكتب اسمك هنا" aria-label="اسم الطالب" autocomplete="off">
+<button class="btn big" id="go">ابدأ التحدي 🚀</button><br><button class="btn alt" id="info">📘 لمحة سريعة عن الأسماء الخمسة</button></div></section>
+
+<section id="s1" class="s"><div class="glass"><div class="bar"><span class="chip" id="lv"></span><span>⭐ <b id="sc">0</b></span><span id="st">🔥 0</span><button class="btn alt" id="hb" style="min-height:48px;margin:0"></button></div>
+<div class="bar"><span id="pt"></span></div><div class="pr"><div id="pb"></div></div></div>
+<div id="card" class="glass"><div id="ring"><svg width="78" height="78" viewBox="0 0 78 78"><circle cx="39" cy="39" r="34" stroke="rgba(255,255,255,.15)"/><circle id="rg" cx="39" cy="39" r="34"/></svg><div id="tt"></div></div>
+<div id="qt"></div><div id="hint" style="color:var(--g);font-weight:800"></div>
+<div id="an"></div><div id="ty"><input id="ti" placeholder="اكتب إجابتك" aria-label="الإجابة" autocomplete="off"><button class="btn" id="ck">تحقق ✨</button></div>
+<div id="fb" role="status" aria-live="polite" hidden></div></div>
+<div><div class="owl" id="ow" style="font-size:3rem">🦉</div><div class="bub" id="bu"></div></div></section>
+
+<section id="s2" class="s"><h1 class="title" id="rk"></h1><div class="glass"><div id="who" style="font-weight:800"></div>
+<div style="font:3rem Lalezar,sans-serif;color:var(--g)" id="fs">0</div><div id="pc"></div><div id="stars">★★★★★</div></div>
+<div class="glass"><h2>🎓 شهادة تميّز</h2><img id="cert" alt="شهادة تميّز"><br><button class="btn alt" id="dl">تحميل الشهادة PNG</button><p style="font-size:.9rem">إن لم يبدأ التحميل، اضغط مطوّلًا على الصورة لحفظها.</p></div>
+<div class="glass"><h2>🏆 أفضل ٥ نتائج</h2><div id="lb"></div></div>
+<div class="glass"><h2>🔎 راجع أخطاءك</h2><div id="rv"></div></div>
+<button class="btn big" id="again">العب مرة أخرى 🔄</button></section>
+</main>
+<div id="md" role="dialog" aria-modal="true"><div class="glass"><h2>📘 لمحة سريعة</h2>
+<p><b>الأسماء الخمسة:</b> أب، أخ، حم، فو، ذو (أبوك، أخوك، حموك، فوك، ذو مال).</p>
+<p><b>الشروط الأربعة:</b> مفردة، مكبّرة، مضافة، لغير ياء المتكلم.</p>
+<p><b>العلامات:</b> الواو رفعًا، والألف نصبًا، والياء جرًّا.</p><button class="btn" id="cl">فهمت!</button></div></div>
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LV=[['تسخين','#2de2c8',100],['متوسط','#38bdf8',150],['صعب','#ff8a3d',200],['أسطوري','#ff3dbd',300]];
+const Q=[
+{l:0,t:'c',q:'أيٌّ مما يلي ليس من الأسماء الخمسة؟',o:['أبوك','حموك','فمُك','ذو علمٍ'],c:2,e:'الاسم الخامس «فو» يُشترط أن تزول منه الميم، فنقول «فوك» لا «فمك»؛ أما «فمُك» بالميم فيُعرب بالحركات.'},
+{l:0,t:'t',q:'اكتب الاسم من الأسماء الخمسة الذي يأتي بمعنى «صاحب».',a:['ذو','ذا','ذي'],e:'«ذو» بمعنى صاحب، مثل «ذو علمٍ»، ولا تُضاف إلا إلى اسم عادي مثل «علم» و«مال»، وليس إلى ضمير.'},
+{l:0,t:'c',q:'تُرفع الأسماء الخمسة وتُنصب وتُجرّ على الترتيب بـ:',o:['الواو والألف والياء','الألف والواو والياء','الياء والألف والواو','الضمة والفتحة والكسرة'],c:0,e:'ترفع بالواو، وتنصب بالألف، وتجرّ بالياء، إذا تحققت شروطها.'},
+{l:1,t:'c',q:'في جملة «مررتُ بأخيك»، ما علامة جرّ كلمة «أخيك»؟',o:['الكسرة','الياء','الألف','الواو'],c:1,e:'«أخيك» مجرور بالباء وعلامة جره الياء لأنه من الأسماء الخمسة، والكاف ضمير مضاف إليه.'},
+{l:1,t:'c',q:'في جملة «فتح الطفلُ فاه»، ما إعراب «فاه»؟',o:['فاعل مرفوع بالواو','مفعول به منصوب وعلامة نصبه الألف','مفعول به منصوب بالفتحة','مضاف إليه مجرور بالياء'],c:1,e:'«فاه» من الأسماء الخمسة فنُصب بالألف، والهاء ضمير مضاف إليه.'},
+{l:1,t:'t',q:'أكمل بالصيغة الصحيحة: «سلّمتُ على ........ (أب + ك)»',a:['أبيك'],e:'«أبيك» اسم مجرور بـ«على» وعلامة جره الياء.'},
+{l:1,t:'t',q:'أكمل بالصيغة الصحيحة: «رأيتُ ........ (حمو + ها) في الحفل»',a:['حماها'],e:'«حماها» مفعول به منصوب وعلامة نصبه الألف.'},
+{l:2,t:'c',q:'في جملة «رأيتُ أبًا حنونًا»، ما علامة نصب «أبًا»؟',o:['الألف','الفتحة','الياء','الكسرة'],c:1,e:'«أبًا» منوّنة غير مضافة، وشرط الأسماء الخمسة أن تكون مضافة، فتُعرب بالحركات، فنُصبت بالفتحة.'},
+{l:2,t:'c',q:'في جملة «جاء أخي مبكرًا»، لماذا لم يُرفع «أخي» بالواو؟',o:['لأنه مثنى','لأنه مضاف إلى ياء المتكلم','لأنه مصغّر','لأنه جمع'],c:1,e:'من شروط الأسماء الخمسة أن تُضاف إلى غير ياء المتكلم، فإذا أُضيفت إلى ياء المتكلم لم تُعرب بالحروف (الواو والألف والياء).'},
+{l:2,t:'c',q:'في جملة «هذا أُخَيُّكَ»، لماذا رُفع «أُخَيُّكَ» بالضمة وليس بالواو؟',o:['لأنه مثنى','لأنه مصغّر','لأنه جمع','لأنه مضاف إلى ضمير'],c:1,e:'من شروط الأسماء الخمسة أن تكون مكبّرة، فإذا صُغّرت أُعربت بالحركات.'},
+{l:2,t:'c',q:'في أي جملة تُعرَب الكلمة الأولى بالحروف (إعراب الأسماء الخمسة)؟',o:['جاء آباؤكم','جاء أبواكَ','جاء أبوكَ','جاء أبي'],c:2,e:'«آباؤكم» جمع تكسير، و«أبواكَ» مثنى، و«أبي» مضاف لياء المتكلم؛ أما «أبوكَ» فقد استوفت الشروط الأربعة.'},
+{l:3,t:'c',q:'في الحديث الشريف «الحمو الموت»، ما علامة رفع «الحمو»؟',o:['الواو لأنه من الأسماء الخمسة','الضمة لأنه غير مضاف','الألف','الياء'],c:1,e:'جاءت «الحمو» معرّفة بـ«ال» وغير مضافة، فأُعربت بالحركات، فرُفعت بالضمة.'},
+{l:3,t:'t',q:'صحّح الكلمة الخاطئة واكتبها: «إنَّ أخوكَ مجتهدٌ»',a:['أخاك'],e:'«أخاك» اسم «إنَّ» منصوب وعلامة نصبه الألف.'},
+{l:3,t:'t',q:'أكمل بالصيغة الصحيحة: «كان ........ (أخ + ك) متفوقًا»',a:['أخوك'],e:'«أخوك» اسم «كان» مرفوع وعلامة رفعه الواو لأنه من الأسماء الخمسة.'},
+{l:3,t:'c',q:'أيٌّ من الجمل التالية غير صحيحة لغويًا؟',o:['جاء ذو علمٍ','رأيتُ ذا فضلٍ','مررتُ بذي خُلُقٍ','جاء ذوكَ'],c:3,e:'«ذو» لا تُضاف إلى الضمير، بل إلى اسم عادي مثل «علم» و«فضل»، فنقول «صاحبُكَ» بدلًا من «ذوكَ».'}];
+const OKS=['أحسنت يا بطل!','عبقري!','أنت نجم الفصل!','ممتاز، استمر!','إجابة رائعة!'],BAD=['لا بأس، المحاولة بداية الإتقان','أنت تتعلّم، أكمل!','خطأ بسيط والتالي أجمل!','كل نابغة بدأ بمحاولة!'];
+const rnd=a=>a[Math.random()*a.length|0],esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const nz=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
+let G={},mem=[];
+/* ---- sound ---- */
+let AC,M=0;const au=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.state=='suspended'&&AC.resume()}catch(e){}};
+function tn(f,d,ty='sine',v=.15,t0=0,f2){if(M||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=ty;o.frequency.setValueAtTime(f,t);f2&&o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const SND={click:()=>tn(600,.08,'triangle'),ok:()=>[523,659,784,1046].forEach((f,i)=>tn(f,.25,'sine',.15,i*.09)),bad:()=>tn(260,.35,'sine',.1,0,170),tick:()=>tn(900,.05,'square',.04),win:()=>[523,659,784,1046,1318].forEach((f,i)=>tn(f,.4,'triangle',.15,i*.12)),boss:()=>tn(110,.9,'sawtooth',.07,0,220)};
+document.addEventListener('pointerdown',au,{once:true});document.addEventListener('keydown',au,{once:true});
+$('#mute').onclick=e=>{M=!M;e.target.textContent=M?'🔇':'🔊'};
+/* ---- confetti ---- */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0;const COL=['#9d4dff','#38bdf8','#ff3dbd','#ffd34d','#2de2c8','#ff8a3d'];
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
+function burst(n,x=innerWidth/2,y=innerHeight/3){if(RM)return;for(let i=0;i<Math.min(n,70);i++)P.push({x,y,vx:(Math.random()-.5)*14,vy:-3-Math.random()*12,r:3+Math.random()*5,c:rnd(COL),a:1});P=P.slice(-160);raf||(raf=requestAnimationFrame(loop))}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.a>0);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a-=.013;cx.globalAlpha=Math.max(p.a,0);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*1.6)});raf=P.length&&!document.hidden?requestAnimationFrame(loop):0}
+document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('pause',document.hidden);!document.hidden&&P.length&&!raf&&(raf=requestAnimationFrame(loop))});
+for(let i=0;i<28;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${-Math.random()*3}s`;$('#bg').appendChild(s)}
+/* ---- ui ---- */
+const go=n=>{document.querySelectorAll('.s').forEach((e,i)=>e.classList.toggle('on',i==n));scrollTo(0,0)};
+const owl=(e,m)=>{$('#ow').textContent=e;$('#bu').textContent=m};
+const lb={get(){try{return JSON.parse(localStorage.getItem('lb5'))||mem}catch(e){return mem}},set(v){mem=v;try{localStorage.setItem('lb5',JSON.stringify(v))}catch(e){}}};
+$('#info').onclick=()=>{SND.click();$('#md').classList.add('on');$('#cl').focus()};$('#cl').onclick=()=>$('#md').classList.remove('on');
+addEventListener('keydown',e=>e.key=='Escape'&&$('#md').classList.remove('on'));
+$('#go').onclick=()=>{const n=$('#nm');if(!n.value.trim()){n.classList.add('err');n.focus();return}n.classList.remove('err');SND.click();G={i:0,sc:0,st:0,hints:3,right:0,miss:[],name:n.value.trim()};go(1);show()};
+function upd(){$('#sc').textContent=G.sc;$('#st').textContent='🔥 '+G.st;$('#hb').textContent='💡 تلميح ('+G.hints+')';$('#hb').disabled=!G.hints||G.hu||G.lock}
+function show(){const q=Q[G.i],L=LV[q.l],ch=q.t=='c';G.lock=0;G.hu=0;
+document.body.classList.toggle('boss',G.i==14);G.i==14&&SND.boss();
+$('#lv').textContent=G.i==14?'👑 تحدّي الزعيم':'مستوى '+L[0];$('#lv').style.background=L[1];
+$('#pt').textContent='سؤال '+(G.i+1)+' من 15';$('#pb').style.width=(G.i/15*100)+'%';
+$('#qt').textContent=q.q;$('#hint').textContent='';$('#fb').hidden=1;$('#card').className='glass';
+$('#an').hidden=!ch;$('#ty').hidden=ch;
+if(ch){G.o=q.o.map((t,id)=>({t,id})).sort(()=>Math.random()-.5);$('#an').innerHTML=G.o.map((o,k)=>`<button class="a" data-id="${o.id}"><b>${'أبجد'[k]}</b><span>${o.t}</span></button>`).join('')}
+else{$('#ti').value='';$('#ti').disabled=$('#ck').disabled=0;$('#ti').focus()}
+upd();owl('🦉',G.i==14?'هذا هو تحدّي الزعيم، أنت قدّها!':rnd(['بالتوفيق يا بطل!','ركّز وأجب!','أنا معك!']));
+G.tot=ch?45:60;G.t0=Date.now();G.lt=0;clearInterval(G.tm);G.tm=setInterval(tick,200);tick();
+const c=$('#card');void c.offsetWidth;c.classList.add('in')}
+function tick(){const tl=Math.max(0,G.tot-(Date.now()-G.t0)/1000),r=tl/G.tot;G.tl=tl;$('#rg').style.strokeDashoffset=214*(1-r);$('#rg').style.stroke=`hsl(${r*120},90%,55%)`;$('#tt').textContent=Math.ceil(tl);
+const lo=tl<=5&&tl>0;$('#ring').classList.toggle('lo',lo);if(lo&&Math.ceil(tl)!=G.lt){G.lt=Math.ceil(tl);SND.tick()}if(tl<=0)fin(false,-1,1)}
+function fin(ok,id,to){if(G.lock)return;G.lock=1;clearInterval(G.tm);const q=Q[G.i],ch=q.t=='c';
+document.querySelectorAll('.a').forEach(b=>{b.disabled=1;const i=+b.dataset.id;if(i==q.c)b.classList.add('right');else if(i==id)b.classList.add('wrong')});$('#ti').disabled=$('#ck').disabled=1;
+let p=0;if(ok){p=Math.round(LV[q.l][2]*(1-.25*G.hu)*(1+.5*G.tl/G.tot)*Math.min(1.5,1+.1*G.st));G.st++;G.sc+=p;G.right++}else{G.st=0;G.miss.push(q)}
+const ans=ch?q.o[q.c]:q.a[0],c=$('#card');c.classList.add(ok?'flashok':'flashbad');!ok&&!RM&&c.classList.add('shake');
+const msg=ok?rnd(OKS):(to?'انتهى الوقت! ':'')+rnd(BAD);
+$('#fb').className=ok?'ok':'bad';$('#fb').innerHTML=`<b>${ok?'✅ ':'❌ '}${msg}</b>${ok?` <span style="color:var(--g)">+${p} نقطة</span>`:`<br>الإجابة الصحيحة: <b>${ans}</b>`}<p style="margin:6px 0">💡 ${q.e}</p><button class="btn" id="nx">${G.i<14?'السؤال التالي ➡️':'عرض النتيجة 🏁'}</button>`;$('#fb').hidden=0;
+$('#nx').onclick=()=>{SND.click();G.i++;G.i<15?show():end()};$('#nx').focus();
+owl(ok?'🤩':'🤗',ok?msg:'سنتعلّم من هذا السؤال معًا!');
+if(ok){SND.ok();burst(60);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}else SND.bad();upd()}
+$('#an').onclick=e=>{const b=e.target.closest('.a');b&&!G.lock&&fin(+b.dataset.id==Q[G.i].c,+b.dataset.id)};
+const chk=()=>{if(G.lock)return;const v=nz($('#ti').value);if(!v)return;fin(Q[G.i].a.map(nz).includes(v),-1)};
+$('#ck').onclick=chk;$('#ti').onkeydown=e=>e.key=='Enter'&&chk();
+$('#hb').onclick=()=>{if(G.lock||!G.hints||G.hu)return;G.hints--;G.hu=1;SND.click();const q=Q[G.i];
+if(q.t=='c')[...document.querySelectorAll('.a')].filter(b=>+b.dataset.id!=q.c).sort(()=>Math.random()-.5).slice(0,2).forEach(b=>{b.disabled=1;b.classList.add('gone')});
+else $('#hint').textContent='💡 يبدأ بحرف: '+q.a[0][0];upd()};
+addEventListener('keydown',e=>{if(!$('#s1').classList.contains('on')||G.lock||Q[G.i].t!='c')return;const b=document.querySelectorAll('.a')[parseInt(e.key)-1];b&&!b.disabled&&b.click()});
+const card=$('#card');card.onmousemove=e=>{if(RM)return;const r=card.getBoundingClientRect();card.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*6}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*6}deg)`};card.onmouseleave=()=>card.style.transform='';
+function end(){document.body.classList.remove('boss');const pc=Math.round(G.right/15*100),n=Math.max(1,Math.round(pc/20));
+const rk=pc<40?'مبتدئ نشيط 🌱':pc<60?'طالب مجتهد 📚':pc<80?'متميز ⭐':pc<93?'نابغة 🏆':'أسطورة النحو 👑';
+go(2);$('#rk').textContent=rk;$('#who').textContent='أحسنت يا '+G.name+'!';$('#pc').textContent=G.right+' إجابة صحيحة من 15 ('+pc+'%)';
+const t0=Date.now(),fs=$('#fs');(function c(){const k=Math.min(1,(Date.now()-t0)/1500);fs.textContent=Math.round(G.sc*k);k<1&&requestAnimationFrame(c)})();
+$('#stars').innerHTML=[0,1,2,3,4].map(i=>`<span id="sr${i}">★</span>`).join('');for(let i=0;i<n;i++)setTimeout(()=>{$('#sr'+i).className='lit';SND.click()},500+i*450);
+const L=lb.get().concat({n:G.name,s:G.sc}).sort((a,b)=>b.s-a.s).slice(0,5);lb.set(L);
+$('#lb').innerHTML=L.map((r,i)=>`<div class="bar"><span>${['🥇','🥈','🥉','4','5'][i]} ${esc(r.n)}</span><b>${r.s}</b></div>`).join('');
+$('#rv').innerHTML=G.miss.length?G.miss.map(q=>`<div class="rv"><b>${q.q}</b><p>✅ ${q.t=='c'?q.o[q.c]:q.a[0]}</p><p>${q.e}</p></div>`).join(''):'🎉 لا توجد أخطاء، أداء مثالي!';
+$('#cert').src=cert();SND.win();
+if(pc>=80)for(let i=0;i<6;i++)setTimeout(()=>burst(70,Math.random()*innerWidth,Math.random()*innerHeight*.6),i*600);else burst(60)}
+function cert(){const c=document.createElement('canvas');c.width=1000;c.height=700;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1000,700);g.addColorStop(0,'#1a0b4d');g.addColorStop(1,'#5a0f6b');x.fillStyle=g;x.fillRect(0,0,1000,700);
+x.strokeStyle='#ffd34d';x.lineWidth=8;x.strokeRect(24,24,952,652);x.lineWidth=2;x.strokeRect(44,44,912,612);x.textAlign='center';x.direction='rtl';
+const T=(s,y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(s,500,y)};
+T('👑',130,'70px sans-serif','#fff');T('شهادة تميّز',215,'72px Lalezar,Cairo,sans-serif','#ffd34d');T('تُمنح هذه الشهادة للطالب المتميز',290,'600 30px Cairo,sans-serif','#fff');
+T(G.name,380,'800 66px Cairo,sans-serif','#2de2c8');T('لتفوّقه في تحدّي الأسماء الخمسة',450,'600 30px Cairo,sans-serif','#fff');
+T('النتيجة: '+G.sc+' نقطة، '+G.right+' من 15 إجابة صحيحة',520,'800 32px Cairo,sans-serif','#ff8a3d');
+T(new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}),610,'500 26px Cairo,sans-serif','#cbbcff');return c.toDataURL('image/png')}
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=$('#cert').src;a.download='شهادة-تميز.png';a.click()};
+$('#again').onclick=()=>{SND.click();go(0)};
+</script></body></html>
